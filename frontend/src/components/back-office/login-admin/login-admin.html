@@ -1,0 +1,51 @@
+<button class="btn btn-dark btn-lg m-1" type="button" (click)="router.navigate(['/home'])"><i class="bi bi-arrow-left"></i></button>
+
+<div class="container-sm mx-auto mt-5" style="max-width: 600px;">
+ 
+
+  <div class="tab-content p-3 border rounded bg-white">
+    
+    <div class="tab-pane fade show active" id="login" role="tabpanel">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+ <div class="mb-4">
+  <label class="form-label fw-bold text-secondary mb-3">Votre Fonction</label>
+  
+  <div class="d-flex gap-3 custom-toggle-group">
+    <div class="flex-fill">
+      <input type="radio" class="btn-check" id="fonction1" name="fonction" 
+             value="agent" formControlName="fonction" autocomplete="off">
+      <label class="btn btn-outline-dark w-100 py-3 shadow-sm custom-btn" for="fonction1">
+        <i class="bi bi-person me-2"></i> Agent
+      </label>
+    </div>
+
+    <div class="flex-fill">
+      <input type="radio" class="btn-check" id="fonction2" name="fonction" 
+             value="admin" formControlName="fonction" autocomplete="off">
+      <label class="btn btn-outline-dark w-100 py-3 shadow-sm custom-btn" for="fonction2">
+        <i class="bi bi-shield-lock me-2"></i> Administrateur
+      </label>
+    </div>
+  </div>
+</div>
+        <div class="mb-3">
+          <label  class="form-label">Nom d'utilisateur</label>
+          <input type="text" class="form-control" formControlName="login" >
+        </div>
+
+     
+        <div class="mb-3">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="form-control" id="loginPassword" formControlName="password">
+        </div>
+
+        <button  class="btn star w-100 mb-3" [disabled]="form.invalid">Se connecter</button>
+@if (errmsg) {
+  <div class=" text-danger fw-bold text-center m-1">
+    {{ errmsg }}
+  </div>}
+     
+      </form>
+    </div>
+    </div>
+  </div>

@@ -1,0 +1,85 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <!-- Messages globaux -->
+    @if(errmsg){
+      <div class="alert alert-danger">{{ errmsg }}</div>
+    }
+    @if(successMsg){
+      <div class="alert alert-success">{{ successMsg }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onModif()">
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="firstname">Prénom</label>
+          <input type="text" id="firstname" class="form-control"
+                 formControlName="prenom"
+                 [class.is-invalid]="champInvalide('prenom')">
+          <div class="invalid-feedback">
+            {{ msgErreur('prenom') }}
+          </div>
+        </div>
+
+        <div class="form-group col-md-6">
+          <label for="lastname">Nom</label>
+          <input type="text" id="lastname" class="form-control"
+                 formControlName="nom"
+                 [class.is-invalid]="champInvalide('nom')">
+          <div class="invalid-feedback">
+            {{ msgErreur('nom') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="inputEmail4">E-mail</label>
+        <input type="email" class="form-control" id="inputEmail4"
+               formControlName="email"
+               [class.is-invalid]="champInvalide('email')">
+        <div class="invalid-feedback">
+          {{ msgErreur('email') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Login</label>
+        <input type="text" class="form-control"
+               formControlName="login"
+               [class.is-invalid]="champInvalide('login')">
+        <div class="invalid-feedback">
+          {{ msgErreur('login') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="inputAddress5">Adresse</label>
+        <input type="text" class="form-control" id="inputAddress5"
+               formControlName="adresse"
+               [class.is-invalid]="champInvalide('adresse')">
+        <div class="invalid-feedback">
+          {{ msgErreur('adresse') }}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="inputCompany5">Numéro de téléphone</label>
+          <input type="tel" class="form-control" id="inputCompany5"
+                 formControlName="numTel"
+                 [class.is-invalid]="champInvalide('numTel')">
+          <div class="invalid-feedback">
+            {{ msgErreur('numTel') }}
+          </div>
+        </div>
+      </div>
+@if(form.disabled){
+    <button type="button" class="btn btn-dark w-25 m-1" (click)="form.enable()">Modifier</button>
+}@else{
+      <button type="submit" class="btn star mt-3" [disabled]="form.invalid">
+        Enregistrer les modifications
+      </button>}
+    </form>
+  </div>
+</div>

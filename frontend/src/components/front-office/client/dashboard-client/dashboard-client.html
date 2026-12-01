@@ -1,0 +1,50 @@
+<div class="container py-4">
+
+  <div class="bg-light rounded p-4 mb-4 shadow-sm">
+    <h4 class="mb-2">Bienvenue  {{fullName}}</h4>
+    <p class="text-muted mb-3">Gérez vos demandes d’assurance en toute simplicité.</p>
+    <div class="d-flex justify-content-evenly">
+    <a class="btn btn-primary" routerLink="/client/newDemande"><i class="bi bi-box-arrow-in-down"> </i> Soumettre une nouvelle demande</a>
+    <a class="btn btn-primary" routerLink="/client/demandes"><i class="bi bi-card-list"></i> La liste de vos demandes</a>
+  </div> </div>
+
+  <!-- Résumé des demandes -->
+  <div class="row g-3">
+    
+    <div class="col-md-6 ">
+      <div class="card shadow-sm h-100">
+        <div class="card-body soumise">
+          <h6 class="text-muted">Demandes soumises</h6>
+          <h3 class="fw-bold"> {{  getCountByStatut("Soumise")}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body traite">
+          <h6 class="text-muted">Demandes traitées</h6>
+          <h3 class="fw-bold text-success"> {{ getCountByStatut("Refusée")+getCountByStatut("Approuvée") }} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body attente">
+          <h6 class="text-muted">Demandes en attente de votre réponse</h6>
+          <h3 class="fw-bold text-warning">  {{getCountByStatut("En attente de documents")+getCountByStatut("En attente de correction")}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body cours">
+          <h6 class="text-muted">Demandes en cours de traitement</h6>
+          <h3 class="fw-bold text-info"> {{getCountByStatut("En cours de traitement")}} </h3>
+        </div>
+      </div>
+    </div>
+
+</div>

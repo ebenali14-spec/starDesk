@@ -1,0 +1,266 @@
+<div class="d-flex align-items-center position-relative justify-content-center"> 
+  <button type="button" (click)="router.navigate(['/client/demandes'])" class="btn btn-dark position-absolute start-0 mt-1"> 
+    <i class="bi bi-arrow-left"></i> 
+  </button>
+
+<h3 class="text-center"> Détails de la demande : {{demande.demande.nomType}} </h3>
+
+</div>
+      @if(form && champsDynamiques.length>0){
+        <div class="m-3 border p-2 shadow-sm" >
+    <form [formGroup]="form" (ngSubmit)="soumettre()">
+            <h5> Informations requises </h5>
+            <div class="card-body">
+
+        @for(ch of champsDynamiques;track $index){
+            <div class="form-group">
+            <label class="form-label"> {{ch.description || ch.nomModele}} {{(ch.obligatoire)?'*':''}} </label>
+        @if(ch.typeHTML==="email"){
+          <input 
+                type="email" 
+                class="form-control"
+                [formControlName]="'champ_' + ch.idChamp"
+                [placeholder]="ch.placeholder || ''"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)">  
+        }
+         @if(ch.typeHTML==='text') {
+              <input 
+                type="text" 
+                class="form-control"
+                [formControlName]="'champ_'+ch.idChamp"
+                [placeholder]="ch.placeholder||''"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)">
+            }
+           @if(ch.typeHTML==='tel') {
+              <input 
+                type="tel" 
+                class="form-control"
+                [formControlName]="'champ_'+ch.idChamp"
+                [placeholder]="ch.placeholder||''"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)">
+            }
+            @if(ch.typeHTML==='number') {
+              <input 
+                type="number" 
+                class="form-control"
+                [formControlName]="'champ_'+ch.idChamp"
+                [placeholder]="ch.placeholder||''"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)">
+            }
+            @if(ch.typeHTML==='date') {
+              <input 
+                type="date" 
+                class="form-control"
+                [formControlName]="'champ_'+ch.idChamp"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)">
+            }
+            @if(ch.typeHTML==='textarea') {
+              <textarea 
+                class="form-control"
+                [formControlName]="'champ_'+ch.idChamp"
+                [placeholder]="ch.placeholder||''"
+                rows="3"
+                [class.is-invalid]="isChampInvalid(ch.idChamp)"></textarea>
+            }
+
+               <div class="invalid-feedback">
+          {{msgErrorChamp(ch.idChamp,ch)}}
+        </div>
+                    </div>
+                }
+             
+            </div>
+          @if(fichiersExistants.length>0){
+        <div class="m-2 border p-2 shadow-sm" >
+             <h5> Fichiers Déposés </h5>
+              @for(f of fichiersExistants;track $index){
+                 @if(!f.aSupprimer) {
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div class="d-flex">
+                    <strong> {{f.nomFichier}} </strong>
+                    <span class="badge ms-2"
+                    [class.bg-danger]=" f.estRequis=='1' "
+                    [class.bg-info]=" f.estRequis=='0' ">
+              {{ f.estRequis ? 'Requis' : 'Supplémentaire' }}
+            </span>
+                  </div>
+                  <div class="d-flex gap-2 m-1">
+                    
+                    @if(f.estRequis && form.enabled){
+              <button 
+                type="button"
+                class="btn btn-warning"
+                (click)="onRemplacerFichier(f)">
+               <i class="bi bi-arrow-repeat"></i> Remplacer
+              </button>
+            }@else{
+             @if(form.enabled){<button 
+              type="button"
+              class="btn btn-danger btn-lg"
+              (click)="onSupprimerFichier(f)">
+             <i class="bi bi-trash"></i> 
+            </button>}}
+            <button 
+                type="button"
+                class="btn btn-dark btn-lg"
+                (click)="onDownLoad(f)">
+                <i class="bi bi-download"></i> 
+              </button>
+                  </div>
+                </div>
+ @if (f.enRemplacement) {
+            <div>
+              <h5> Déposer votre nouveau fichier </h5>
+        <input type="file"
+               class="form-control mb-2"
+               (change)="onNouveauFichierPourRemplacement($event, f)"></div>
+      }
+              }}
+        </div>}
+         
+         <div class="card-header bg-secondary text-white">
+        <strong>Description additionnelle (optionnel)</strong>
+      </div>
+      <div class="card-body">
+        <textarea 
+          class="form-control" 
+          formControlName="description"
+          placeholder="Ajoutez des informations complémentaires si nécessaire..."
+          rows="4"></textarea>
+      </div>
+      @if(form.enabled){
+              <div class="m-2 border p-2 shadow-sm bg-light" formArrayName="docsSuplementaires" >
+             <h5> Documents Supplémentaires </h5>
+              <p class="mb-3"> Déposez vos documents supplémentaires </p>
+                          <button type="button" class="btn btn-secondary" (click)="onAddDocSup()"> Ajoutez un document supplémentaire </button>
+<br>
+
+@for(ds of docsSuplementaires.controls ;track $index){
+    <label class="form-label"> Document {{$index +1}} : </label>
+ <input 
+          type="file" 
+          class="form-control"
+(change)="onDocSupChange($event, $index)"
+          accept="image/*,application/pdf,.doc,.docx">
+}</div>}
+      @if (demande.commentaires.length>0) {
+      <div class="m-2 bg-light p-1">
+        <h5>Commentaires</h5>
+         <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Auteur</th>
+            <th>Contenu</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(c of demande.commentaires; track $index) {
+            <tr>
+              <td class="fw-medium">
+                @if(c.idAuteur==demande.demande.idClient && c.visibleAgent){ Client {{c.idAuteur}}  }
+                @else if(c.idAuteur==demande.demande.idAgent && c.visibleAgent){ Agent {{c.idAuteur}}  }
+                @else if(c.idAuteur==demande.affectation.idAdmin && c.visibleAgent){ Adminstrateur {{c.idAuteur}}  }
+                
+              </td>
+              <td>
+               {{c.contenu}}
+              </td>
+              <td> {{c.dateCreation | date: "dd-MM-yyyy"}} </td>
+            </tr>
+          } 
+        </tbody>
+      </table>
+    </div>
+      
+      </div>
+    }
+
+        
+           
+       
+<div class="d-flex justify-content-center gap-2">
+@if(form.disabled){
+ 
+    <button class="btn btn-success m-2   " type="button" [disabled]="activer()"  (click)="modify()"> Modifier la demande </button>
+    <button class="btn btn-danger m-2  " type="button" [disabled]="activer()" (click)="delete()"> Supprimer la demande </button>
+
+}
+@else{
+  
+    <button class="btn btn-success w-25 m-2" [disabled]="form.invalid"> Sauvegardez les modifications </button>
+    <button class="btn btn-outline-warning w-25 m-2" routerLink="/client/demandes" >Annuler </button>
+}
+@if(["En cours de traitement",'Traitée - En attente d\'approbation','En attente de documents','En attente de correction'].includes(demande.demande.statut)){
+  <button class="btn btn-dark w-25 m-2" type="button" (click)="addComment=true" > Ajouter un commentaire</button>
+}
+    <button class="btn btn-secondary w-25 m-2" routerLink="/client/demandes" type="button"> Retour </button>
+
+</div>
+    </form>
+    
+        </div>
+      }
+@if(addComment ){
+<div class="border rounded p-3 m-2">
+
+  <h5 class="mb-3">
+    Ajouter un commentaire justifiant votre action
+  </h5>
+
+  <div class="d-flex justify-content-between ">
+
+    <!-- Commentaire -->
+    <div >
+      <textarea
+        rows="3"
+        cols="100"
+        class="form-control"
+        placeholder="Saisissez votre commentaire..."
+        [(ngModel)]="comment">
+      </textarea>
+    </div>
+
+  
+
+  </div>
+
+  <!-- Bouton -->
+  <div class="text-end mt-3">
+    <button
+      type="button"
+      class="btn btn-dark px-4 mx-auto d-block w-25"
+      (click)="onAddComment()"
+      [disabled]="!comment">
+      Enregistrer
+    </button>
+     
+  </div>
+
+</div>}
+
+      @if (succesMsg) {
+  <div class="alert alert-success mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesMsg }}
+  </div>
+}
+
+@if (errmsg) {
+  <div class="alert alert-danger mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errmsg }}
+  </div>}
+       @if (succesMsgC) {
+  <div class="alert alert-success m-1">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesMsgC }}
+  </div>
+}
+
+@if (errmsgC) {
+  <div class="alert alert-danger m-1">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errmsgC }}
+  </div>}

@@ -1,0 +1,267 @@
+@if (fonction==='Agent') {
+
+<div class="d-flex justify-content-center m-1">
+  <button class="btn btn-dark position-absolute start-0"
+          type="button"
+          routerLink="/admin/userList">
+    <i class="bi bi-arrow-left"></i>
+  </button>
+  <h3 class="text-center">Détails de l’agent</h3>
+</div>
+
+<div class="card shadow-sm m-4">
+  <div class="card-body">
+    <form [formGroup]="agentForm" (ngSubmit)="soumettre()">
+
+      <div class="row">
+
+        <div class="form-group col-md-6">
+          <label>ID</label>
+          <input class="form-control" [value]="idUser" disabled>
+        </div>
+
+        <div class="form-group col-md-6">
+          <label>Nom</label>
+          <input class="form-control" formControlName="nom"
+                 [class.is-invalid]="champInvalide(agentForm.get('nom'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('nom')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Prénom</label>
+          <input class="form-control" formControlName="prenom"
+                 [class.is-invalid]="champInvalide(agentForm.get('prenom'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('prenom')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Date d’embauche</label>
+          <input type="date" class="form-control"
+                 formControlName="dateEmbauche"
+                 [class.is-invalid]="champInvalide(agentForm.get('dateEmbauche'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('dateEmbauche')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Email</label>
+          <input class="form-control" formControlName="email"
+                 [class.is-invalid]="champInvalide(agentForm.get('email'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('email')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Login</label>
+          <input class="form-control" formControlName="login"
+                 [class.is-invalid]="champInvalide(agentForm.get('login'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('login')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>CIN</label>
+          <input class="form-control" formControlName="cin"
+                 [class.is-invalid]="champInvalide(agentForm.get('cin'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('cin')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Adresse</label>
+          <input class="form-control" formControlName="adresse"
+                 [class.is-invalid]="champInvalide(agentForm.get('adresse'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('adresse')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Téléphone</label>
+          <input class="form-control" formControlName="numTel"
+                 [class.is-invalid]="champInvalide(agentForm.get('numTel'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('numTel')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Mot de passe</label>
+          <input type="password" class="form-control" formControlName="password"
+                 [class.is-invalid]="champInvalide(agentForm.get('password'))">
+          <div class="invalid-feedback">{{ messageErreur(agentForm.get('password')) }}</div>
+        </div>
+
+      </div>
+
+      <!-- 🔘 ACTIONS -->
+      @if (agentForm.disabled) {
+        <div class="d-flex justify-content-center gap-2 mt-4">
+          <button class="btn star" type="button" (click)="modify()">Modifier</button>
+
+          @if (agent.statutCompte.toLocaleLowerCase() === 'actif') {
+            <button class="btn btn-danger" type="button" (click)="desactiver()">Désactiver</button>
+          }
+
+          @if (agent.statutCompte.toLocaleLowerCase() ==='inactif') {
+            <button class="btn btn-primary" type="button" (click)="activer()">Activer</button>
+          }
+        </div>
+      } @else {
+        <div class="text-center mt-4 d-flex justify-content-evenly">
+          <button class="btn star" [disabled]="agentForm.invalid">Enregistrer</button>
+          <button class="btn btn-secondary" type="button"  (click)="agentForm.disable()">Annuler</button>
+        </div>
+      }
+
+    </form>
+  </div>
+</div>
+
+<!-- 🔁 RÉAFFECTATION -->
+@if (afficherReaffect) {
+  <div class="card shadow-sm m-4 p-3">
+    <h5>Réaffectation des demandes</h5>
+
+    @if (agents.length > 0) {
+      <select class="form-control my-2" [(ngModel)]="idAgentAffected">
+        <option value="0">Sélectionner un agent</option>
+        @for (a of agents; track a.idUtilisateur) {
+          <option [value]="a.idUtilisateur">
+            {{ a.nom }} {{ a.prenom }} ({{ a.nombreDms }} demandes)
+          </option>
+        }
+      </select>
+
+      <button class="btn btn-dark"
+              [disabled]="idAgentAffected === 0"
+              (click)="confirmDesactiver()">
+        Confirmer la désactivation
+      </button>
+    } @else {
+      <div class="alert alert-warning mt-2">
+        Aucun agent disponible
+      </div>
+    }
+  </div>
+}
+
+}
+@else if (fonction === 'Client') {
+
+<div class="d-flex justify-content-center m-1">
+  <button class="btn btn-dark position-absolute start-0"
+          routerLink="/admin/userList">
+    <i class="bi bi-arrow-left"></i>
+  </button>
+  <h3 class="text-center">Détails du client</h3>
+</div>
+
+<div class="card shadow-sm m-4">
+  <div class="card-body">
+    <form [formGroup]="clientForm" (ngSubmit)="soumettreClient()">
+
+      <div class="row">
+
+        <div class="form-group col-md-6">
+          <label>ID</label>
+          <input class="form-control" [value]="idUser" disabled>
+        </div>
+
+        <div class="form-group col-md-6">
+          <label>Nom</label>
+          <input class="form-control" formControlName="nom"
+                 [class.is-invalid]="champInvalide(clientForm.get('nom'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('nom')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Prénom</label>
+          <input class="form-control" formControlName="prenom"
+                 [class.is-invalid]="champInvalide(clientForm.get('prenom'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('prenom')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Email</label>
+          <input class="form-control" formControlName="email"
+                 [class.is-invalid]="champInvalide(clientForm.get('email'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('email')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Login</label>
+          <input class="form-control" formControlName="login"
+                 [class.is-invalid]="champInvalide(clientForm.get('login'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('login')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>CIN</label>
+          <input class="form-control" formControlName="cin"
+                 [class.is-invalid]="champInvalide(clientForm.get('cin'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('cin')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Adresse</label>
+          <input class="form-control" formControlName="adresse"
+                 [class.is-invalid]="champInvalide(clientForm.get('adresse'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('adresse')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Téléphone</label>
+          <input class="form-control" formControlName="numTel"
+                 [class.is-invalid]="champInvalide(clientForm.get('numTel'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('numTel')) }}</div>
+        </div>
+
+        <div class="form-group col-md-6 mt-3">
+          <label>Date d’activation</label>
+          <input type="date" class="form-control" formControlName="dateActivation"
+                 [class.is-invalid]="champInvalide(clientForm.get('dateActivation'))">
+          <div class="invalid-feedback">{{ messageErreur(clientForm.get('dateActivation')) }}</div>
+        </div>
+
+      </div>
+
+      <!-- 🔘 ACTIONS CLIENT -->
+      @if (clientForm.disabled) {
+        <div class="d-flex justify-content-center gap-2 mt-4">
+
+          <button class="btn star" type="button" (click)="modifyClient()">
+            Modifier
+          </button>
+
+          @if (client.statutCompte !== 'Actif' && client.statutCompte !== 'actif') {
+            <button class="btn btn-primary" type="button" (click)="activerClient()">
+              Activer le compte
+            </button>
+          }
+
+          @if (client.statutCompte === 'actif' || client.statutCompte === 'Actif') {
+            <button class="btn btn-danger" type="button" (click)="DesactiverClient()">
+              Désactiver le compte
+            </button>
+          }
+
+        </div>
+      } @else {
+        <div class="text-center mt-4">
+          <button class="btn star" [disabled]="clientForm.invalid">
+            Enregistrer
+          </button>
+        </div>
+      }
+
+    </form>
+  </div>
+</div>
+
+}
+@if (succesMsg) {
+  <div class="alert alert-success m-2">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesMsg }}
+  </div>
+}
+
+@if (errmsg) {
+  <div class="alert alert-danger m-2">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errmsg }}
+  </div>
+}

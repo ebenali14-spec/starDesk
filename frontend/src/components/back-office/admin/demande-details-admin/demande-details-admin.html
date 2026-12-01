@@ -1,0 +1,285 @@
+
+ <div class="d-flex justify-content-center m-1">
+ <button class="btn btn-dark position-absolute start-0" type="button" routerLink="/admin/demandes"><i class="bi bi-arrow-left"></i></button>
+<h3 class="text-center mb-4">
+  Détails de la demande {{ demande.demande.idDemande}}
+</h3>
+</div>
+<div class="card shadow-sm m-4 ">
+  <ul class="list-group">
+  <li class="list-group-item"><strong>Type demande :</strong> {{ demande.demande.nomType }}</li>
+<li class="list-group-item"><strong>Statut :</strong> {{ demande.demande.statut }}</li>
+<li class="list-group-item"><strong>Date de soumission :</strong> {{ demande.demande.dateCreation | date: "dd-MM-yyyy" }}</li>
+
+  </ul>
+    <h5 class="mb-3">Informations fournies</h5>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Champ</th>
+            <th>Valeur</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(ch of champsDynamiques; track ch.idChamp) {
+            <tr>
+              <td class="fw-medium">
+                {{ ch.description || ch.nomModele }}
+                @if(ch.obligatoire){ <span class="text-danger">*</span> }
+              </td>
+              <td>
+                {{ ch.valeur || '—' }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="2" class="text-center text-muted py-4">
+                Aucune information disponible
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (fichiersExistants.length > 0) {
+      <h5 class="mt-4 mb-3">Fichiers déposés {{count}} </h5>
+
+      <div class="list-group shadow-sm">
+        @for(f of fichiersExistants; track f.idFichier) {
+          <div class="list-group-item d-flex justify-content-between align-items-center">
+
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-paperclip text-primary"></i>
+              <strong>{{ f.nomFichier }}</strong>
+              <span class="badge"
+                    [class.bg-danger]="f.estRequis"
+                    [class.bg-info]="!f.estRequis">
+                {{ f.estRequis ? 'Requis' : 'Supplémentaire' }}
+              </span>
+            </div>
+
+            <button type="button"
+                    class="btn btn-dark btn-sm"
+                    (click)="onDownLoad(f)">
+              <i class="bi bi-download"></i>
+            </button>
+
+          </div>
+        }
+      </div>
+    }
+
+    <!-- ================= DESCRIPTION ================= -->
+    @if (demande.demande.description) {
+      <div class="mt-4">
+        <h5>Description additionnelle</h5>
+        <div class="border rounded p-3 bg-light">
+          {{ demande.demande.description }}
+        </div>
+      </div>
+    }
+      @if (demande.commentaires.length>0) {
+      <div class="mt-4">
+        <h5>Commentaires</h5>
+         <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Auteur</th>
+            <th>Contenu</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(c of demande.commentaires; track $index) {
+            <tr>
+              <td class="fw-medium">
+                @if(c.idAuteur==demande.demande.idClient && c.visibleClient){ Client {{c.idAuteur}}  }
+                @else if(c.idAuteur==demande.demande.idAgent && c.visibleAgent){ Agent {{c.idAuteur}}  }
+                @else if(c.idAuteur==idAdmin && c.visibleAdmin){ Adminstrateur {{c.idAuteur}}  }
+                
+              </td>
+              <td>
+               {{c.contenu}}
+              </td>
+              <td> {{c.dateCreation | date: "dd-MM-yyyy"}} </td>
+            </tr>
+          } 
+        </tbody>
+      </table>
+    </div>
+      
+      </div>
+    }
+          @if (demande.historique.length>0) {
+      <div class="mt-4">
+        <h5>Historique</h5>
+         <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Personne</th>
+            <th> Description</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(h of demande.historique; track $index) {
+            <tr>
+              <td class="fw-medium">
+            {{h.fonctionUser}}  
+            </td>
+              <td>
+               {{h.description}}
+              </td>
+              <td> {{h.dateAction | date: "dd-MM-yyyy"}} </td>
+            </tr>
+          } 
+        </tbody>
+      </table>
+    </div>
+      
+      </div>
+    }
+
+
+                <div class="d-flex justify-content-center gap-3 m-2">
+
+        @if(showActions){
+            <button class="btn btn-success"
+              (click)="valider('Approuvée')">
+        <i class="bi bi-check-square"></i> Approuver
+      </button>
+
+      <button class="btn btn-danger"
+              (click)='valider("Refusée")'>
+        <i class="bi bi-ban"></i> Refuser
+      </button>
+              
+        }
+        @if(demande.demande.statut==='Soumise' && affectable ){
+                
+      <button class="btn btn-primary "
+              (click)="Afficher()">
+       Affecter à un agent
+      </button> 
+
+        }
+        
+      <button class="btn btn-secondary "
+              routerLink="/admin/demandes">
+        Retour
+      </button> </div>
+@if(showAffect){
+    <div class="card shadow-sm m-4">
+  <h4> affectation des demandes de cet agent</h4>
+  <div class="card-body d-flex justify-content-evenly ">
+   <select name="" id="" class="form-control w-75" [(ngModel)]="idAgentAffected" >
+    <option value=0 >Selectioner un agent</option>
+    @for(a of agents;track $index){
+<option [value]="a.idUtilisateur"> {{a.nom+" "+a.prenom+" --- "+a.nombreDms+" demandes"}} </option>
+    }
+   </select>
+   <button class="btn btn-dark" [disabled]="idAgentAffected==0" (click)="affecter()" >Confirmer affectation</button>
+  </div>
+</div>
+}
+      
+    @if (succesMsg) {
+  <div class="alert alert-success mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesMsg }}
+  </div>
+}
+
+@if (errmsg) {
+  <div class="alert alert-danger mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errmsg }}
+  </div>}
+    </div>
+
+
+@if(showComment ){
+<div class="border rounded p-3 m-2">
+
+  <h5 class="mb-3">
+    Ajouter un commentaire justifiant votre action
+  </h5>
+
+  <div class="d-flex justify-content-between ">
+
+    <!-- Commentaire -->
+    <div >
+      <textarea
+        rows="3"
+        cols="100"
+        class="form-control"
+        placeholder="Saisissez votre commentaire..."
+        [(ngModel)]="comment">
+      </textarea>
+    </div>
+
+    <!-- Visibilité -->
+    <div >
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" id="visibleClient"[disabled]="!comment" [(ngModel)]="vClient" >
+        <label class="form-check-label" for="visibleClient">
+          Visible client
+        </label>
+      </div>
+
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" id="visibleAgent" [disabled]="!comment" [(ngModel)]="vAgent"  >
+        <label class="form-check-label" for="visibleAgent">
+          Visible agent
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bouton -->
+  <div class="text-end mt-3">
+    <button
+      type="button"
+      class="btn btn-dark px-4 mx-auto d-block w-25"
+      (click)="addComment()"
+      [disabled]="!comment">
+      Enregistrer
+    </button>
+     
+  </div>
+
+</div>}
+
+     @if (succesMsgC) {
+  <div class="alert alert-success mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesMsgC }}
+  </div>
+}
+
+@if (errmsgC) {
+  <div class="alert alert-danger mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errmsgC }}
+  </div>}
+       @if (succesAffect) {
+  <div class="alert alert-success mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ succesAffect }}
+  </div>
+}
+
+@if (errorAffect) {
+  <div class="alert alert-danger mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ errorAffect }}
+  </div>}
+
+  
+ 

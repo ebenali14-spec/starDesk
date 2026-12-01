@@ -1,0 +1,10 @@
+.star{background-color: #325F46;color: white;}
+.star:hover{background-color: white;color: #325F46;
+  border: 2px solid #325F46;}
+.starCol{color: #325F46;}
+.soumise{background-color: #e9ecef;}   
+.traite{background-color: #d4edda;}   
+.attente{background-color: #fff3cd;}   
+.cours{background-color: #dbe5ff;}     
+
+

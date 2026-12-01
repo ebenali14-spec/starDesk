@@ -1,0 +1,54 @@
+<div class="container py-4">
+
+  <div class="bg-light rounded p-4 mb-4 shadow-sm">
+                <h4 class="mb-2 text-center mb-3">Bienvenue Admin {{fullName}} </h4>
+
+    <div class="d-flex justify-content-evenly">
+
+    <a class="btn btn-primary" routerLink="/admin/demandes"><i class="bi bi-card-list"></i> Toutes les demandes</a>
+    <a class="btn btn-primary" routerLink="/admin/userList"><i class="bi bi-person-lines-fill"></i> Liste des utilisateurs</a>
+    <a class="btn btn-primary" routerLink="/admin/typesList"><i class="bi bi-sliders"></i> Gestion des types de demandes </a>
+        
+
+  </div> </div>
+
+  <!-- Résumé des demandes -->
+  <div class="row g-3">
+    
+    <div class="col-md-6 ">
+      <div class="card shadow-sm h-100">
+        <div class="card-body soumise">
+          <h6 class="text-muted">Demandes non affectées</h6>
+          <h3 class="fw-bold"> {{infos.soumises}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body traite">
+          <h6 class="text-muted">Demandes validées aujourd'hui </h6>
+          <h3 class="fw-bold text-success"> {{infos.valideesAujourdHui}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body attente">
+          <h6 class="text-muted"> Les demandes prioritaires </h6>
+          <h3 class="fw-bold text-warning"> {{infos.prioritaires}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body cours">
+          <h6 class="text-muted">Demandes en cours de traitement</h6>
+          <h3 class="fw-bold text-info"> {{infos.enCours}} </h3>
+        </div>
+      </div>
+    </div>
+
+</div>

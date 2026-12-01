@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-between m-1 align-items-center">
+  <button class="btn btn-dark" type="button" (click)="router.navigate(['agent/dashboard'])"><i class="bi bi-arrow-left"></i></button>
+
+<h2 class="text-center mb-3">Vos demandes affectées</h2>
+<select class="form-control w-50" (change)="filter($event)">
+  <option value="">Aucun Filtre appliqué</option>
+  <option value="agent">Traitées par vous</option>
+  <option value="En attente">En attente</option>
+  <option value="En cours de traitement">En cours de traitement</option>
+</select>
+
+</div>    
+
+<table class="table table-dark  align-middle mb-0">
+  <thead>
+    <tr>
+      
+      <th scope="col">Type Demande</th>
+      <th scope="col">Statut</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+   <tbody class="table table-hover">
+         @for(t of demandesFiltrees; track $index) {
+            <tr class=" text-dark"
+            [class.table-secondary]="['En attente de correction','En attente de documents',].includes(t.statut)"
+            [class.table-success]="t.statut === 'Traitée - En attente d\'approbation' "
+            [class.table-danger]="t.statut === 'En cours de traitement'"
+
+            >
+              <td class="ps-4">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-file-earmark-text me-3 text-primary"></i>
+                  <div>
+                    <h6 class="mb-0 fw-medium">{{t.nomType}}</h6>
+                  </div>
+                </div>
+              </td>
+              <td>
+        
+                  {{t.statut}}
+              
+              </td>
+              <td class="text-end pe-4">
+                <div class="btn-group" role="group">
+                  <button type="button" class="btn btn-primary btn-lg" [routerLink]="['/agent/demandes',t.idDemande]">
+                    <i class="bi bi-gear-wide-connected "></i> Traiter
+                  </button>
+                 
+                </div>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="3" class="text-center py-5">
+                <i class="bi bi-inbox fs-1 text-muted"></i>
+                <p class="mt-2 text-muted">Aucune demande trouvéé</p>
+              
+              </td>
+            </tr>
+            } 
+          </tbody>
+ 
+</table>

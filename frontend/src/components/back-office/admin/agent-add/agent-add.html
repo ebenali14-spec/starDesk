@@ -1,0 +1,147 @@
+<div class="d-flex justify-content-center m-1">
+<button class="btn btn-dark position-absolute start-0" type="button" routerLink="/admin/userList"><i class="bi bi-arrow-left"></i></button>
+
+<h3 class="text-center fw-bold">Ajout d'un agent</h3>
+</div>
+<div class="container">
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form [formGroup]="form" (ngSubmit)="AgentAdd()">
+
+        <fieldset class="border rounded p-3 mb-4">
+          <legend class="w-auto px-3 fw-semibold starCol">
+            Informations personnelles
+          </legend>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Nom</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="nom"
+                     [class.is-invalid]="champInvalide(form.get('nom'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('nom')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Prénom</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="prenom"
+                     [class.is-invalid]="champInvalide(form.get('prenom'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('prenom')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">CIN</label>
+              <input type="number"
+                     class="form-control"
+                     formControlName="cin"
+                     [class.is-invalid]="champInvalide(form.get('cin'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('cin')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Adresse</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="adresse"
+                     [class.is-invalid]="champInvalide(form.get('adresse'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('adresse')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email"
+                     class="form-control"
+                     formControlName="email"
+                     [class.is-invalid]="champInvalide(form.get('email'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('email')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Numéro de téléphone</label>
+              <input type="number"
+                     class="form-control"
+                     formControlName="numTel"
+                     [class.is-invalid]="champInvalide(form.get('numTel'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('numTel')) }}
+              </div>
+            </div>
+
+          </div>
+          <div class="d-flex justify-content-evenly align-items-center m-1">
+              <label class="form-label"> Date d'embauche </label>
+              <input type="date"
+                     class="form-control"
+                     formControlName="dateEmbauche"
+                     [class.is-invalid]="champInvalide(form.get('dateEmbauche'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('dateEmbauche')) }}
+              </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="border rounded p-3 mb-4">
+          <legend class="w-auto px-3 fw-semibold starCol">
+            Informations du compte
+          </legend>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Login</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="login"
+                     [class.is-invalid]="champInvalide(form.get('login'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('login')) }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Mot de passe</label>
+              <input type="password"
+                     class="form-control"
+                     formControlName="password"
+                     [class.is-invalid]="champInvalide(form.get('password'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(form.get('password')) }}
+              </div>
+            </div>
+
+          </div>
+        </fieldset>
+<button class="btn star w-25 d-block mx-auto m-1" [disabled]="form.invalid">Enregistrer</button>
+      </form>
+
+    </div>
+  </div>
+  @if (msgSuccess) {
+  <div class="alert alert-success mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ msgSuccess }}
+  </div>
+}
+
+@if (msgErr) {
+  <div class="alert alert-danger mt-3">
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    {{ msgErr }}
+  </div>
+}
+</div>

@@ -1,0 +1,177 @@
+<div class="d-flex justify-content-center">
+  <button class="btn btn-dark position-absolute start-0"
+          type="button"
+          routerLink="/admin/typesList">
+    <i class="bi bi-arrow-left"></i>
+  </button>
+
+  <h3 class="text-center">Modification d'un type</h3>
+</div>
+
+<div class="card shadow-sm m-4">
+  <div class="card-body">
+    <form [formGroup]="typeForm" (ngSubmit)="soumettre()">
+
+      <!-- Nom -->
+      <div class="form-group col-md-6">
+        <label>Nom du type</label>
+        <input type="text"
+               class="form-control"
+               formControlName="nomType"
+               [class.is-invalid]="champInvalide(typeForm.get('nomType'))">
+        <div class="invalid-feedback">
+          {{ messageErreur(typeForm.get('nomType')) }}
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group col-md-6 mt-3">
+        <label>Description</label>
+        <input type="text"
+               class="form-control"
+               formControlName="description"
+               [class.is-invalid]="champInvalide(typeForm.get('description'))">
+        <div class="invalid-feedback">
+          {{ messageErreur(typeForm.get('description')) }}
+        </div>
+      </div>
+   <div class="form-group col-md-6 mt-3 form-check form-switch">
+  <input type="checkbox"
+         class="form-check-input"
+         [checked]="typeForm.value.etat === 'Actif'"
+         (change)="toggleEtat($event)">
+  <label class="form-check-label fw-semibold">
+    {{ typeForm.value.etat }}
+  </label>
+</div>
+
+
+      <!-- Champs -->
+      <div class="mt-4" formArrayName="champs">
+        @for (champGroup of champs.controls; track $index) {
+
+          <div class="card shadow-sm p-3 mt-3" [formGroupName]="$index">
+            <h6>Champ n° {{ $index + 1 }}</h6>
+
+            <div class="form-group">
+              <label>Modèle</label>
+              <select class="form-control"
+                      formControlName="idModele"
+                      [class.is-invalid]="champInvalide(champGroup.get('idModele'))">
+                <option value="">----</option>
+                @for (m of modeles; track m.idModele) {
+                  <option [value]="m.idModele">{{ m.nomModele }}</option>
+                }
+              </select>
+              <div class="invalid-feedback">
+                {{ messageErreur(champGroup.get('idModele')) }}
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <label>Description</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="description"
+                     [class.is-invalid]="champInvalide(champGroup.get('description'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(champGroup.get('description')) }}
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <label>Ordre</label>
+              <input type="number"
+                     class="form-control"
+                     formControlName="ordre"
+                     [class.is-invalid]="champInvalide(champGroup.get('ordre'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(champGroup.get('ordre')) }}
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <input type="checkbox" formControlName="obligatoire">
+              <label> Obligatoire</label>
+            </div>
+
+            <button type="button"
+                    class="btn btn-danger btn-sm w-25 d-block mx-auto mt-2"
+                    (click)="supprimerChamp($index)">
+              Supprimer
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Documents -->
+      <div class="mt-4" formArrayName="documentsRequis">
+        @for (docGroup of documentsRequis.controls; track $index) {
+
+          <div class="card shadow-sm p-3 mt-3" [formGroupName]="$index">
+            <h6>Document requis n° {{ $index + 1 }}</h6>
+
+            <div class="form-group">
+              <label>Nom du document</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="nomDoc"
+                     [class.is-invalid]="champInvalide(docGroup.get('nomDoc'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(docGroup.get('nomDoc')) }}
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <label>Ordre</label>
+              <input type="number"
+                     class="form-control"
+                     formControlName="ordre"
+                     [class.is-invalid]="champInvalide(docGroup.get('ordre'))">
+              <div class="invalid-feedback">
+                {{ messageErreur(docGroup.get('ordre')) }}
+              </div>
+            </div>
+
+            <button type="button"
+                                        class="btn btn-danger btn-sm w-25 d-block mx-auto mt-2"
+                    (click)="supprimerDoc($index)">
+              Supprimer
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-dark m-2" (click)="AjouterChamp()">
+          Ajouter un champ
+        </button>
+
+        <button type="button" class="btn btn-dark m-2" (click)="AjouterDocRequis()">
+          Ajouter un document requis
+        </button>
+      </div>
+
+      <button class="btn star mt-4 d-block mx-auto"
+              type="submit"
+              [disabled]="typeForm.invalid">
+        Enregistrer les modifications
+      </button>
+
+      @if (succesMsg) {
+        <div class="alert alert-success mt-3">
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          {{ succesMsg }}
+        </div>
+      }
+
+      @if (errmsg) {
+        <div class="alert alert-danger mt-3">
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          {{ errmsg }}
+        </div>
+      }
+
+    </form>
+  </div>
+</div>

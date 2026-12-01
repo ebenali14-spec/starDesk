@@ -1,0 +1,34 @@
+# Dépendances
+node_modules/
+
+# Secrets / config locale
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Build / sortie
+dist/
+build/
+coverage/
+
+# Fichiers temporaires
+tmp/
+*.tmp
+.cache/
+
+# Uploads générés en local (si ton app en crée)
+uploads/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Système
+.DS_Store
+Thumbs.db

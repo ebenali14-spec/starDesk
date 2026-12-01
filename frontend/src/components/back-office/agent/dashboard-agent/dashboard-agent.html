@@ -1,0 +1,49 @@
+<div class="container py-4">
+
+  <div class="bg-light rounded p-4 mb-4 shadow-sm">
+    <div class="d-flex justify-content-evenly">
+            <h4 class="mb-2 text-center mb-3">Bienvenue Agent  {{fullName}}</h4>
+
+    <a class="btn btn-primary" routerLink="/agent/demandes"><i class="bi bi-card-list"></i> La liste de vos demandes</a>
+  </div> </div>
+
+  <!-- Résumé des demandes -->
+  <div class="row g-3">
+    
+    <div class="col-md-6 ">
+      <div class="card shadow-sm h-100">
+        <div class="card-body soumise">
+          <h6 class="text-muted">Demandes non traitées</h6>
+          <h3 class="fw-bold"> {{infos.nonTraitees}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body traite">
+          <h6 class="text-muted">Demandes traitées aujourd'hui </h6>
+          <h3 class="fw-bold text-success"> {{infos.traiteesAujourdHui}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body attente">
+          <h6 class="text-muted"> Les demandes prioritaires </h6>
+          <h3 class="fw-bold text-warning"> {{infos.prioritaires}} </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body cours">
+          <h6 class="text-muted">Demandes en attente des retours des clients</h6>
+          <h3 class="fw-bold text-info"> {{infos.enAttenteClient}} </h3>
+        </div>
+      </div>
+    </div>
+
+</div>

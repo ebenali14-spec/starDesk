@@ -1,0 +1,45 @@
+  <button class="btn btn-dark" type="button" (click)="router.navigate(['/home'])"><i class="bi bi-arrow-left"></i></button>
+
+<div class="container-sm mx-auto mt-5" style="max-width: 600px;">
+ 
+
+
+  <div class="tab-content p-3 border rounded bg-white">
+    
+    <div class="tab-pane fade show active" id="login" role="tabpanel">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" >
+      
+        <div class="mb-3">
+          <label  class="form-label"> nom d'utilisateur</label>
+          <input type="text" class="form-control" formControlName="login"
+           [class.is-invalid]="form.get('login')?.invalid && form.get('login')?.touched">
+      
+    <div class="invalid-feedback">
+      Login obligatoire
+    </div>
+        </div>
+
+     
+        <div class="mb-3">
+          <label class="form-label">Mot de passe</label>
+          <input [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched" type="password" class="form-control" id="loginPassword" formControlName="password">
+        <div class="invalid-feedback">
+      Mot de passe obligatoire
+    </div>
+        </div>
+
+     
+        
+
+        <button  class="btn star w-100 mb-3" [disabled]="form.invalid" >Se connecter</button>
+@if (errmsg) {
+  <div class=" text-danger fw-bold text-center m-1">
+    {{ errmsg }}
+  </div>}
+        <div class="text-center">
+          <small>Pas encore de compte ? <a routerLink="/signIn" class="text-decoration-none starCol fw-bold">S'inscrire</a></small>
+        </div>
+      </form>
+    </div>
+    </div>
+  </div>
